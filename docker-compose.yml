@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  reels_agent:
+    build: .
+    container_name: instagram_reels_agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist SQLite database on the host
+      - ./agent_database.db:/app/agent_database.db
+      # Persist Instagram session settings
+      - ./instagram_session.json:/app/instagram_session.json
+      # Mount temp directory
+      - ./temp:/app/temp
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
